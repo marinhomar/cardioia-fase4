@@ -1,0 +1,21 @@
+arquivo,classe,finding,sex,age,view,license,doi,url
+normal_38_F051E018-DAD1-4506-AD43-BE4CA29E960B.jpeg,normal,No Finding,F,61.0,PA,,,https://www.sirm.org/2020/03/08/covid-19-caso-13/
+normal_173_covid-19-pneumonia-58-prior.jpg,normal,No Finding,F,70.0,PA,CC BY-NC-SA,,https://radiopaedia.org/cases/covid-19-pneumonia-58?lang=us
+normal_210_16745_2_1.PNG,normal,No Finding,M,27.0,PA,CC BY-NC-SA 4.0,,https://www.eurorad.org/case/16745
+normal_211_16745_3_1.png,normal,No Finding,F,39.0,PA,CC BY-NC-SA 4.0,,https://www.eurorad.org/case/16745
+normal_214_16745_6_1.png,normal,No Finding,,43.0,PA,CC BY-NC-SA 4.0,,https://www.eurorad.org/case/16745
+normal_251_2c35005f.jpg,normal,No Finding,F,,PA,CC BY 3.0,10.6084/m9.figshare.12275009,https://github.com/ml-workgroup/covid-19-image-repository
+normal_253_ada8c494.jpg,normal,No Finding,M,,PA,CC BY 3.0,10.6084/m9.figshare.12275009,https://github.com/ml-workgroup/covid-19-image-repository
+normal_313b_10.1016-slash-j.hrcr.2020.04.015-fig3-a.png,normal,No Finding,M,75.0,AP,CC BY-NC-ND,10.1016/j.hrcr.2020.04.015,https://www.heartrhythmcasereports.com/article/S2214-0271(20)30075-0/pdf
+normal_315_1-s2.0-S2214250920300834-gr1_lrg-d.png,normal,No Finding,F,78.0,PA,CC BY-NC-ND,10.1016/j.idcr.2020.e00775,https://www.sciencedirect.com/science/article/pii/S2214250920300834?via%3Dihub
+normal_316_1-s2.0-S2213716520301168-gr1_lrg-c.png,normal,No Finding,M,54.0,AP Supine,CC BY-NC-ND 4.0,10.1016/j.jgar.2020.04.024,https://www.sciencedirect.com/science/article/pii/S2213716520301168?via%3Dihub
+pneumonia_363_f6ece95b172eadba762bf3daef7441_jumbo-1.jpeg,pneumonia,Pneumonia/Bacterial/Legionella,F,55.0,AP,CC BY-NC-SA,,https://radiopaedia.org/cases/legionella-pneumonia?lang=us
+pneumonia_282_000001.jpg,pneumonia,Pneumonia/Bacterial/Mycoplasma,M,46.0,PA,CC BY-NC-SA 4.0,,https://www.eurorad.org/case/12325
+pneumonia_373_cdf5605e45874c28262c81b7ab80b3_jumbo.jpeg,pneumonia,Pneumonia/Bacterial/Mycoplasma,F,28.0,AP,CC BY-NC-SA,,https://radiopaedia.org/cases/atypical-pneumonia-mycoplasma?lang=us
+pneumonia_87_pneumococcal-pneumonia-day0.jpg,pneumonia,Pneumonia/Bacterial/Streptococcus,F,40.0,PA,CC BY-NC-SA,,https://radiopaedia.org/cases/pneumococcal-pneumonia
+pneumonia_461_bc370d0566b31259c2d9544748eb21_jumbo.jpeg,pneumonia,Pneumonia/Bacterial/Staphylococcus/MRSA,M,30.0,PA,CC BY-NC-SA,,https://radiopaedia.org/cases/community-acquired-methicillin-resistant-staphylococcus-aureus-pneumonia?lang=us
+pneumonia_110_legionella-pneumonia-1.png,pneumonia,Pneumonia/Bacterial/Legionella,M,60.0,PA,CC BY-NC-SA,,https://radiopaedia.org/cases/legionella-pneumonia-1
+pneumonia_409_000004.png,pneumonia,Pneumonia/Bacterial/Streptococcus,F,35.0,PA,CC BY-NC-SA 4.0,,https://www.eurorad.org/case/6312
+pneumonia_420_000001-20.jpg,pneumonia,Pneumonia/Bacterial/Nocardia,M,45.0,PA,CC BY-NC-SA 4.0,,https://www.eurorad.org/case/10027
+pneumonia_88_parapneumonic-effusion-1-PA.png,pneumonia,Pneumonia/Bacterial/Streptococcus,M,45.0,PA,CC BY-NC-SA,,https://radiopaedia.org/cases/parapneumonic-effusion-1
+pneumonia_31_streptococcus-pneumoniae-pneumonia-temporal-evolution-1-day0.jpg,pneumonia,Pneumonia/Bacterial/Streptococcus,F,25.0,AP,CC BY-NC-SA,,https://radiopaedia.org/cases/streptococcus-pneumoniae-pneumonia-temporal-evolution-1
