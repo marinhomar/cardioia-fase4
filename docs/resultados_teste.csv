@@ -1,0 +1,4 @@
+Modelo,Acurácia,Precisão (pneumonia),Recall (pneumonia),F1 (pneumonia),Precisão (normal),Recall (normal),F1 (normal),AUC,Treino (min),Tamanho (MB),ms por imagem
+CNN do zero,0.9167,0.9062,0.9667,0.9355,0.9375,0.8333,0.8824,0.9607,1.1266,1.3895,2.3341
+ResNet50 congelada,0.9263,0.9388,0.9436,0.9412,0.9052,0.8974,0.9013,0.9773,2.5894,101.3082,3.4342
+ResNet50 + fine-tuning,0.9439,0.9517,0.9590,0.9553,0.9307,0.9188,0.9247,0.9833,4.9039,220.9506,3.4709
