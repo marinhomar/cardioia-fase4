@@ -85,6 +85,10 @@ Limiar 0,5:
 | ResNet50 congelada | 0,926 | 0,939 | 0,944 | 0,941 | 0,897 | 0,977 | 101 MB | 2,6 min |
 | **ResNet50 + fine-tuning** | **0,944** | **0,952** | **0,959** | **0,955** | **0,919** | **0,983** | 221 MB | 4,9 min |
 
+Print da saída do notebook no Colab (relatório por classe e tabela comparativa):
+
+![Métricas no teste, saída do notebook no Colab](prints/metricas_colab.png)
+
 ![Matrizes de confusão dos três modelos no teste](docs/img/07_matrizes_confusao.png)
 
 ![Curvas ROC dos três modelos no teste](docs/img/08_roc.png)
@@ -115,6 +119,8 @@ As 20 radiografias vêm do COVID-19 Image Data Collection (Cohen et al., 2020): 
 - Os erros nas normais se concentram nas pessoas mais velhas: das 5 normais com idade de 54 anos ou mais, 4 viraram "pneumonia" (54, 70, 75 e 78 anos). As duas sem idade informada também. Acertou as de 27, 39, 43 e 61 anos.
 - As duas pneumonias perdidas são de adultos jovens (28 e 30 anos), com probabilidade 0,08 e 0,32.
 - Com 20 imagens, cada erro vale 5 pontos. O resultado é um **sinal**, não uma medida precisa. Mas a queda de 94% para 60% mostra que o modelo **não pode ser usado em adultos** sem novo treino e nova validação.
+
+Métricas de fairness por sexo e por idade (taxa de positivos, TPR e FPR por grupo): `externo/fairness.py`. Por sexo, o recall é igual (0,80 e 0,80); por idade, o alarme falso em pessoas saudáveis vai de 0% (menos de 50 anos) a 80% (50 anos ou mais). Detalhes no relatório de ética.
 
 Resultado imagem a imagem: `externo/resultado_externo.csv`. Metadados, link e licença de cada imagem: `externo/externo_metadados.csv` (as imagens não vão para o repositório, por causa das licenças CC BY-NC).
 
