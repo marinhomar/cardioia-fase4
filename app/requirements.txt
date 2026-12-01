@@ -1,0 +1,6 @@
+flask>=3.0
+tensorflow==2.21.0
+keras==3.13.2
+pillow>=10.0
+numpy<2.2
+matplotlib>=3.8
