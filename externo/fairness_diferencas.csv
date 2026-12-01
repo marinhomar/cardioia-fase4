@@ -1,0 +1,7 @@
+atributo,metrica,diferenca
+sexo,taxa_positivos,0.08
+sexo,TPR (recall),0.0
+sexo,FPR,0.15
+faixa_idade,taxa_positivos,0.31
+faixa_idade,TPR (recall),0.25
+faixa_idade,FPR,0.8
