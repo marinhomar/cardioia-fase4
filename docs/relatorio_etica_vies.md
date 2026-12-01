@@ -22,41 +22,21 @@ O modelo indica se uma radiografia de tórax **parece normal ou parece ter pneum
 
 1. **Desempenho por classe** (teste oficial, modelo final, limiar 0,432): recall de pneumonia **0,967** e recall de normal **0,902**. O modelo erra mais em quem é saudável (alarmes falsos) do que em quem está doente, por escolha: o limiar foi ajustado na validação para priorizar o recall da pneumonia.
 2. **Atalhos visuais (Grad-CAM):** num erro, uma radiografia normal, menor e cercada por **moldura preta larga**, recebeu "pneumonia" com probabilidade 0,97 e o mapa de calor ficou **na borda inferior da imagem**, abaixo do pulmão. No protótipo, com uma radiografia de adulto, o mapa também acendeu no canto superior direito, onde há marcações do aparelho. O modelo pode estar associando moldura e enquadramento à doença. Esse é o mesmo tipo de falha descrito na literatura com marcações de hospital e de aparelho portátil.
-3. **Mudança de população (teste externo).** Medi o que acontece quando a população muda, com 20 radiografias de **adultos** de outros hospitais (COVID-19 Image Data Collection), 10 normais e 10 com pneumonia bacteriana:
-
-| Grupo | Acertos |
-|---|---|
-| Pneumonia | 8 de 10 |
-| Normal | **4 de 10** |
-| Mulheres | 6 de 10 (60%) |
-| Homens | 5 de 9 (56%) |
-| Normais com 54 anos ou mais | **1 de 5** |
-
-   A acurácia cai de 94% no teste oficial para **60%**. O padrão do erro é claro: em adultos, e sobretudo em idosos, o modelo chama radiografia normal de pneumonia. Uma explicação provável é que o tórax adulto e idoso (mais calcificação, coração maior, outro enquadramento) não se parece com nada do treino infantil. As duas normais que receberam probabilidade 1,00 foram feitas na projeção AP (o raio entra pela frente do tórax; uma delas com o paciente deitado), diferente da projeção PA das outras oito. A diferença entre mulheres e homens (60% × 56%) é de uma imagem e não permite conclusão. Com 20 imagens, isso é um sinal, não uma medida; mas é o bastante para dizer que **o uso em adultos não é seguro** sem novo treino e nova validação.
+3. **Mudança de população (teste externo).** Com 20 radiografias de **adultos** de outros hospitais (COVID-19 Image Data Collection; 10 normais e 10 com pneumonia bacteriana), o modelo acertou 8 das 10 pneumonias e só **4 das 10 normais**: a acurácia cai de 94% para **60%**. Das 5 normais de pessoas com 54 anos ou mais, acertou 1. Em adultos, e sobretudo em idosos, ele chama radiografia normal de pneumonia; uma explicação provável é que o tórax adulto (mais calcificação, coração maior, outro enquadramento) não se parece com nada do treino infantil. As duas normais com probabilidade 1,00 foram feitas na projeção AP (uma com o paciente deitado), diferente da PA das outras. Entre mulheres (6 de 10) e homens (5 de 9), a diferença é de uma imagem e não permite conclusão. Com 20 imagens, é um sinal, não uma medida; mas basta para dizer que **o uso em adultos não é seguro** sem novo treino e nova validação.
 
 ## 4. Riscos e o que fazer com cada um
 
 | Risco | Exemplo | Mitigação proposta |
 |---|---|---|
-| Uso fora da população de treino | aplicar em adultos ou idosos | bloquear o uso para essas faixas até validar; mostrar a faixa validada na tela |
-| Atalho visual | moldura, texto ou marcação decidindo o resultado | recortar bordas no pré-processamento; auditar Grad-CAM de uma amostra a cada versão |
-| Falso negativo | criança doente liberada | limiar escolhido para recall ≥ 95%; todo "normal" continua indo para laudo médico |
-| Falso positivo | criança saudável encaminhada | aceito como custo menor; acompanhar a taxa de alarmes falsos |
-| Confiança excessiva do usuário | médico aceitar sem olhar | aviso fixo, exibição da probabilidade e do mapa; decisão final sempre humana |
+| Uso fora da população de treino | aplicar em adultos ou idosos | bloquear essas faixas até validar; mostrar a faixa validada na tela |
+| Atalho visual | moldura ou marcação decidindo o resultado | recortar bordas no pré-processamento; auditar o Grad-CAM de uma amostra a cada versão |
+| Falso negativo | criança doente liberada | limiar para recall ≥ 95%; todo "normal" continua indo para laudo médico |
+| Confiança excessiva | médico aceitar sem olhar | aviso fixo, probabilidade e mapa na tela; decisão final sempre humana |
 | Deriva dos dados | troca de aparelho no hospital | monitorar a distribuição das probabilidades e o desempenho mensal (MLOps, Cap 7) |
-| Privacidade | radiografia com nome do paciente na imagem | não guardar imagens no protótipo; anonimizar antes de qualquer treino |
+| Privacidade | nome do paciente gravado na imagem | não guardar imagens no protótipo; anonimizar antes de qualquer treino |
 
-## 5. Pontos legais e regulatórios (a validar com profissional)
+## 5. Pontos legais (a validar com profissional) e próximos passos
 
-Não sou advogado nem especialista regulatório; os pontos abaixo precisam ser confirmados com quem é.
+Não sou advogado nem especialista regulatório. **LGPD:** radiografia é dado de saúde, portanto dado pessoal sensível (art. 5º, II e art. 11); uso real exigiria base legal, anonimização e registro do tratamento. **ANVISA:** software que apoia diagnóstico pode ser enquadrado como dispositivo médico (RDC nº 657/2022), com avaliação regulatória antes do uso clínico. A decisão clínica continua sendo do profissional de saúde.
 
-- **LGPD:** radiografia é **dado de saúde**, portanto **dado pessoal sensível** (art. 5º, II), com regras próprias de tratamento (art. 11). Um uso real exigiria base legal, anonimização e registro do tratamento.
-- **ANVISA:** um software que apoia diagnóstico pode ser enquadrado como **software como dispositivo médico** (RDC nº 657/2022), o que exige avaliação regulatória antes do uso clínico.
-- **Responsabilidade:** a decisão clínica continua sendo do profissional de saúde.
-
-## 6. Próximos passos para reduzir o viés
-
-1. Treinar e validar também com o **NIH ChestX-ray14**, que traz idade e sexo, e medir recall e precisão por grupo.
-2. Recortar automaticamente as bordas e textos da radiografia antes da rede.
-3. Validar com radiografias de outros hospitais brasileiros, com aprovação ética.
-4. Publicar um **model card** com população, limites e métricas por grupo a cada versão.
+Para reduzir o viés: treinar e validar também com o **NIH ChestX-ray14**, que traz idade e sexo, medindo recall e precisão por grupo; recortar bordas e textos antes da rede; validar com radiografias de hospitais brasileiros, com aprovação ética; e publicar um **model card** a cada versão.
